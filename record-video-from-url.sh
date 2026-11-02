@@ -10,8 +10,8 @@ For example: $(basename $0) \"https://www.youtube.com/watch?v=xxx&list=yyy&start
 See also our record-audio-from-url.sh script.
 "
 
-
-set -e
+# Prevents proper error reporting:
+#set -e
 
 autoplay=1
 
