@@ -1,7 +1,7 @@
 #!/bin/sh
 
-usage="Usage: ${basename} [-d|--display] TEXT: says specified text, based on text to speech.
- -d or --display: echoes TXT on the console as well"
+usage="Usage: ${basename} [-d|--display] TEXT: says the specified text, based on any local text-to-speech (TTS) system.
+ -d or --display: echoes TEXT on the console as well"
 
 espeak_tool="$(which espeak 2>/dev/null)"
 
