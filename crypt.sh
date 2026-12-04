@@ -4,7 +4,7 @@ usage="Usage: $(basename $0) [-h|--help] FILE1 [FILE2 ...]: encrypts as strongly
 See also the decrypt.sh counterpart script."
 
 
-if [ "$1" = "-h" ] || [ "$1" = "-h" ]; then
+if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
 
 	echo "  ${usage}"
 	exit 0
@@ -13,7 +13,7 @@ fi
 
 crypt_tool_name="gpg"
 
-crypt_tool=$(which ${crypt_tool_name} 2>/dev/null)
+crypt_tool="$(which ${crypt_tool_name} 2>/dev/null)"
 
 if [ ! -x "${crypt_tool}" ]; then
 
@@ -46,7 +46,7 @@ for f in $*; do
 		res_file="${f}.gpg"
 
 		echo " - encrypting file '$f'"
-		${crypt_tool} ${crypt_opt} "${f}"
+		"${crypt_tool}" ${crypt_opt} "${f}"
 		res=$?
 
 		if [ $res -eq 0 ]; then
