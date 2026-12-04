@@ -56,19 +56,26 @@ cd /tmp
 
 if [ -d "yay" ]; then
 
+    # May require root:
 	/bin/rm -rf yay
 
 fi
 
 
 # Will fail if base-devel is not installed:
-if ! (${git} clone -c init.defaultBranch=master https://aur.archlinux.org/yay.git && cd yay && makepkg ${makepkg_opts} -si && echo && echo "Yay successfully installed/updated!" && cd .. && /bin/rm -rf yay); then
+if ! (${git} clone -c init.defaultBranch=master https://aur.archlinux.org/yay.git && cd yay && makepkg ${makepkg_opts} -si && echo && echo "Yay successfully installed/updated!"); then
 
 	echo "  Error, installation of yay failed." 1>&2
+
+	# Security for a next run:
+    /bin/rm -rf /tmp/yay 2>/dev/null
 
 	exit 15
 
 fi
+
+/bin/rm -rf /tmp/yay
+
 
 echo "Now, to install an AUR package, just use, still as a non-privileged user: 'yay -Sy TARGET_PACKAGE' or our 'install-arch-package.sh' script."
 
