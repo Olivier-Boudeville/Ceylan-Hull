@@ -13,7 +13,7 @@ usage="Usage: $(basename $0) [-h|--help] [-f|--fix] [-p|--prefix] [ELEM_DIR] [TA
 Options:
 
   -f / --fix : fixes also the moved element, i.e. renames it properly, thanks to our ${fix_script_name} script
-  -p / --prefix : prefixes also the moved element with the current date (i.e. with '${current_date}-'); implies fixing its name (cf. the previous fix option)
+  -p / --prefix : prefixes also the moved element with the current date (i.e. with '${current_date}-'), if no date is detected; implies fixing its name (cf. the previous fix option)
 
 
 If TARGET_ELEM_NAME is specified, the element will be renamed accordingly, otherwise its name will be preserved.
@@ -21,7 +21,6 @@ If TARGET_ELEM_NAME is specified, the element will be renamed accordingly, other
 If no argument at all is specified, then ELEM_DIR=\"${default_elem_dir}\" and the -p / --prefix option will be implied.
 
 Examples:
-
  '$(basename $0) ~/Downloads foo.pdf my-documents' will move any latest-modified element in ~/Downloads to my-documents/foo.pdf
  '$(basename $0) -p ~/Downloads' will move any latest-modified element in ~/Downloads to ./${current_date}-<ITS FIXED FILENAME>
  '$(basename $0) /tmp' will move any latest-modified element in /tmp in the current directory (with the same filename)
@@ -183,7 +182,7 @@ if [ $fix -eq 0 ]; then
 
 	fi
 
-	# Determined again, by design latest one:
+	# Determined again, by design the latest one:
 	last_element="$(/bin/ls -rt . | tail -n1)"
 
 	#echo "Fixed last element: '${last_element}'."
@@ -203,6 +202,13 @@ if [ -z "${target_element}" ]; then
 
 fi
 
+
+# Detect any leading timestamp, not to add an extra one:
+if echo "${target_element}" | grep '^20[0-9]\{6\}'; then
+
+	prefix=""
+
+fi
 
 target_path="${abs_dest_dir}/${prefix}${target_element}"
 
