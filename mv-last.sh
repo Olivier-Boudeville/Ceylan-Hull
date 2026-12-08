@@ -13,6 +13,7 @@ usage="Usage: $(basename $0) [-h|--help] [-f|--fix] [-p|--prefix] [ELEM_DIR] [TA
 Options:
 
   -f / --fix : fixes also the moved element, i.e. renames it properly, thanks to our ${fix_script_name} script
+
   -p / --prefix : prefixes also the moved element with the current date (i.e. with '${current_date}-'), if no date is detected; implies fixing its name (cf. the previous fix option)
 
 
@@ -21,9 +22,13 @@ If TARGET_ELEM_NAME is specified, the element will be renamed accordingly, other
 If no argument at all is specified, then ELEM_DIR=\"${default_elem_dir}\" and the -p / --prefix option will be implied.
 
 Examples:
+
  '$(basename $0) ~/Downloads foo.pdf my-documents' will move any latest-modified element in ~/Downloads to my-documents/foo.pdf
+
  '$(basename $0) -p ~/Downloads' will move any latest-modified element in ~/Downloads to ./${current_date}-<ITS FIXED FILENAME>
+
  '$(basename $0) /tmp' will move any latest-modified element in /tmp in the current directory (with the same filename)
+
  '$(basename $0)' will move any latest-modified element in ${default_elem_dir} in the current directory, with a fixed filename
 "
 
