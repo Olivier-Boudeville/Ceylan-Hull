@@ -18,14 +18,15 @@ if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
 fi
 
 
-if [ ! $# -eq 0 ]; then
+# if [ ! $# -eq 0 ]; then
 
-	echo "  Error, extra parameter(s) specified ('$*').
-${usage}" 1>&2
+#	echo "  Error, extra parameter(s) specified ('$*').
+# ${usage}" 1>&2
 
-	exit 15
+#	exit 15
 
-fi
+# fi
+
 
 
 # Gnome authenticator:
@@ -35,20 +36,33 @@ auth_exec="$(which authenticator 2>/dev/null)"
 
 if [ -x "${auth_exec}" ]; then
 
-	#echo "Gnome authenticator selected."
 	auth_exec_short_name="Gnome authenticator"
+	#echo "${auth_exec_short_name} selected."
 
 else
 
-	#auth_exec="$(which  2>/dev/null)"
+	# Way less user-friendly:
+	#auth_exec="$(which otpclient-cli 2>/dev/null)"
 
-	#echo " selected."
+	auth_exec="$(which otpclient 2>/dev/null)"
 
-	#auth_exec_short_name=""
+	if [ -x "${auth_exec}" ]; then
 
-	echo "  Error, no authenticator application found. On Arch Linux, one may install the (Gnome) 'authenticator' package." 1>&2
+		# May rely on a OTPClient-database.enc file in a user-specified path,
+		# typically to authenticate at launch, with a password:
 
-	exit 5
+		#auth_exec_short_name="OTPClient-CLI"
+		auth_exec_short_name="OTPClient"
+
+		echo "${auth_exec_short_name} selected."
+
+	else
+
+		echo "  Error, no authenticator application found. On Arch Linux, one may install the (Gnome) 'authenticator' package, or the 'otpclient' one." 1>&2
+
+		exit 5
+
+	fi
 
 fi
 
