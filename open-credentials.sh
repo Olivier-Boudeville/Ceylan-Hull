@@ -4,7 +4,7 @@
 # for proper quoting)
 
 
-# Copyright (C) 2019-2026 Olivier Boudeville
+# Copyright (C) 2019-2027 Olivier Boudeville
 #
 # Author: Olivier Boudeville [olivier (dot) boudeville (at) esperide (dot) com]
 #
@@ -292,7 +292,9 @@ if [ "${editor}" = "emacs" ]; then
     sec_init_dir="${HOME}/.emacs.d/myriad-sensitive"
     sec_init_file="${sec_init_dir}/init.el"
 
-    # --quick: ‘-q’, ‘--no-site-file’, ‘--no-site-lisp’, ‘--no-x-resources’, and ‘--no-splash’ together
+    # --quick: ‘-q’, ‘--no-site-file’, ‘--no-site-lisp’, ‘--no-x-resources’, and
+    # --‘--no-splash’ together:
+    #
     emacs_server_opts="--quick --daemon=${server_name}"
     #emacs_server_opts="--quick --daemon=${server_name} --debug-init"
 
@@ -346,11 +348,19 @@ if [ "${editor}" = "emacs" ]; then
     #
     #if ! "${emacsclient}" -s "${server_name}" --eval 0 1>/dev/null 2>&1; then
 
-	# Testing a new approach, to avoid aforementioned blocking:
+    # Testing a new approach, to avoid aforementioned blocking:
+
+    # May hang, with "Server not responding; use Ctrl+C to break" eventually
+    # (sigh); in this case the process of a faulty instance may just have to be
+    # killed:
+    #
     if ! "${emacsclient}" -s "${server_name}" -a false --eval 0 1>/dev/null 2>&1; then
+    #if true; then
 
         [ $verbose -eq 1 ] || echo "No Emacs daemon '${server_name}' found existing, launching it with: "${emacs}" ${emacs_server_opts}"
+
         "${emacs}" ${emacs_server_opts} 1>/dev/null 2>&1
+
         #"${emacs}" ${emacs_server_opts} 1>/dev/null
         #"${emacs}" ${emacs_server_opts}
 
@@ -374,7 +384,7 @@ if [ "${editor}" = "emacs" ]; then
     #emacs_client_opts="--create-frame -s ${server_name} -e \"(progn (load \\"${sec_init_file}\\") (find-file \\"${unlocked_file}\\"))\""
 
     # Now using a (bash) array to avoid escaping issues:
-	# (nil returned to avoid displaying a line like: #<buffer xxx>)
+    # (nil returned to avoid displaying a line like: #<buffer xxx>)
     emacs_client_opts=(
     --create-frame
     -s "${server_name}"
@@ -390,7 +400,7 @@ if [ "${editor}" = "emacs" ]; then
     # Gtk+ bug [...]")
     #
     # Currently removed: --alternate-editor=emacs
-	# Standard output removed, otherwise displays 'nil' on the terminal:
+    # Standard output removed, otherwise displays 'nil' on the terminal:
     if ! "${emacsclient}" "${emacs_client_opts[@]}" 1>/dev/null; then
 
         echo "Warning: opening in Emacs apparently failed, trying again after killing credentials-specific Emacs server and restarting it." 1>&2
@@ -465,24 +475,24 @@ fi
 if chmod 400 "${locked_file}"; then
 
     #echo "(credentials locked in ${locked_file})"
-	echo "(credentials locked again)"
-	"${shred_tool}" --force --remove --zero "${unlocked_file}"
-	res="$?"
+    echo "(credentials locked again)"
+    "${shred_tool}" --force --remove --zero "${unlocked_file}"
+    res="$?"
 
-	if [ ! ${res} -eq 0 ]; then
+    if [ ! ${res} -eq 0 ]; then
 
-		echo "  Error, shredding of '${unlocked_file}' failed (code: ${res}), removing it." 1>&2
-		/bin/rm -f "${unlocked_file}"
+        echo "  Error, shredding of '${unlocked_file}' failed (code: ${res}), removing it." 1>&2
+        /bin/rm -f "${unlocked_file}"
 
-		exit 50
+        exit 50
 
-	fi
+    fi
 
 else
 
-	echo "  Error, permissions could not be changed (code: ${res}), stopping, unlocked file '${unlocked_file}' left as it is." 1>&2
+    echo "  Error, permissions could not be changed (code: ${res}), stopping, unlocked file '${unlocked_file}' left as it is." 1>&2
 
-	exit 55
+    exit 55
 
 fi
 
@@ -490,39 +500,39 @@ fi
 
 if [ -e "${backup_file}" ]; then
 
-	#echo "  Error, an UNENCRYPTED backup file '${backup_file}' has been created; it shall be removed now." 1>&2
+    #echo "  Error, an UNENCRYPTED backup file '${backup_file}' has been created; it shall be removed now." 1>&2
 
-	#exit 60
+    #exit 60
 
-	if [ "${editor}" = "emacs" ]; then
+    if [ "${editor}" = "emacs" ]; then
 
-		emacs_conf="${HOME}/.emacs/init.el"
+        emacs_conf="${HOME}/.emacs/init.el"
 
-		sensitive_hint="; does your ${emacs_conf} file include the expected definition of the 'sensitive-mode' minor mode?"
+        sensitive_hint="; does your ${emacs_conf} file include the expected definition of the 'sensitive-mode' minor mode?"
 
-		echo "(warning: an UNENCRYPTED backup file '${backup_file}' was left existing, removing it now${sensitive_hint})"
+        echo "(warning: an UNENCRYPTED backup file '${backup_file}' was left existing, removing it now${sensitive_hint})"
 
-		# Apparently always obsolete anyway:
-		/bin/rm -f "${backup_file}"
+        # Apparently always obsolete anyway:
+        /bin/rm -f "${backup_file}"
 
-	#elif [ "${editor}" = "gedit" ]; then
-	else
+    #elif [ "${editor}" = "gedit" ]; then
+    else
 
-		echo "Warning: an UNENCRYPTED backup file '${backup_file}' was left existing, please remove it now." 1>&2
+        echo "Warning: an UNENCRYPTED backup file '${backup_file}' was left existing, please remove it now." 1>&2
 
-	fi
+    fi
 
 fi
 
 
 if [ ${has_autosave} -eq 0 ]; then
 
-	if [ -e "${autosave_file}" ]; then
+    if [ -e "${autosave_file}" ]; then
 
-		echo "  Error, an UNENCRYPTED autosave file '${autosave_file}' has been created. To be integrated or removed now, as it is an ongoing security risk${sensitive_hint}" 1>&2
+        echo "  Error, an UNENCRYPTED autosave file '${autosave_file}' has been created. To be integrated or removed now, as it is an ongoing security risk${sensitive_hint}" 1>&2
 
-		exit 56
+        exit 56
 
-	fi
+    fi
 
 fi
