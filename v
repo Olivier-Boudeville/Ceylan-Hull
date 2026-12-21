@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Copyright (C) 2010-2026 Olivier Boudeville
+# Copyright (C) 2010-2027 Olivier Boudeville
 #
 # Author: Olivier Boudeville [olivier (dot) boudeville (at) esperide (dot) com]
 #
@@ -830,7 +830,7 @@ applyViewer()
 			[ $verbose -eq 1 ] || echo "case C: ${viewer} ${viewer_opt} ${file_elem}"
 			"${viewer}" ${viewer_opt} "${file_elem}" 2>/dev/null &
 
-			# No error code can be collected here.
+			# No error code / message can be collected here.
 
 		else
 
