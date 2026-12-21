@@ -155,8 +155,8 @@ fi
 #
 # Set to true iff this LAN computer is to host a DLNA server (e.g. minidlna):
 #
-#allow_dlna="true"
-allow_dlna="false"
+allow_dlna="true"
+#allow_dlna="false"
 
 # For trivnet1 (TCP):
 trivnet1_tcp_port=8200
@@ -465,9 +465,9 @@ start_it_up()
 		${echo} " - enabling UPnP/DLNA service at TCP port ${trivnet1_tcp_port} and UDP port ${ssdp_udp_port}" >> "${log_file}"
 
 		# No restriction onto source IP except local network:
-		${iptables} -A INPUT -p tcp -m tcp -s 10.0.0.0/16 --dport ${trivnet1_tcp_port} -j ACCEPT
+		${iptables} -A INPUT -p tcp -m tcp -s 10.0.0.0/8 --dport ${trivnet1_tcp_port} -j ACCEPT
 
-		${iptables} -A INPUT -p udp -m udp -s 10.0.0.0/16 --dport ${ssdp_udp_port} -j ACCEPT
+		${iptables} -A INPUT -p udp -m udp -s 10.0.0.0/8 --dport ${ssdp_udp_port} -j ACCEPT
 
 		# IGMP broadcast, apparently useless here:
 		#${iptables} -A INPUT -s 0.0.0.0/32 -d 224.0.0.1/32 -p igmp -j ACCEPT
