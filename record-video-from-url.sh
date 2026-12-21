@@ -76,7 +76,7 @@ if [ ! -x "${fixer_exec}" ]; then
 fi
 
 
-echo "  Downloading from '${url}'..."
+echo "  Downloading from '${url}' in progress..."
 
 # As Opus:
 
@@ -88,6 +88,9 @@ echo "  Downloading from '${url}'..."
 # '+bestaudio[ext=m4a]/best[ext=mp4]' has been replaced by the more reliable
 # '-f "bestvideo[ext=mp4]+bestaudio"'
 #
+# The current 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]' might be
+# more reliable
+#
 #  --extractor-args "youtube:player_client=android" or
 #    "youtube:player_client=web" may help
 #
@@ -98,7 +101,7 @@ echo "  Downloading from '${url}'..."
 #ownload_extra_opts="--cookies-from-browser firefox"
 download_extra_opts=""
 
-mp4_path=$(${downloader_exec} -q --merge-output-format mp4 -f "bestvideo[ext=mp4]+bestaudio" ${download_extra_opts} --print after_move:filepath -o '%(artist)s-%(title)s.%(ext)s' "${url}")
+mp4_path=$(${downloader_exec} -q --merge-output-format mp4 -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]' ${download_extra_opts} --print after_move:filepath -o '%(artist)s-%(title)s.%(ext)s' "${url}")
 
 res=$?
 
