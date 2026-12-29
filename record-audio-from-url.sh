@@ -1,14 +1,20 @@
 #!/bin/sh
 
+# Copyright (C) 2024-2027 Olivier Boudeville
+#
+# Author: Olivier Boudeville [olivier (dot) boudeville (at) esperide (dot) com]
+#
+# This file is part of the Ceylan-Hull toolbox (see http://hull.esperide.org).
+
 usage="Usage: $(basename $0) [-a|--autoplay] TARGET_AUDIO_URL: records, in an Ogg Vorbis file (*.ogg), the audio of the web content (e.g. Youtube) designated by the specified target URL.
 
 The -a / --autoplay options triggers an automatic playback (if possible with our 'v' script) of the resulting audio file.
 
-Note that any target URL that contains at least one character that is interpreted by the shell must be specified in a quoted manner.
-For example: $(basename $0) \"https://www.youtube.com/watch?v=xxx&list=yyy&start_radio=1\".
+Note that any target URL that contains at least one character that is interpreted by the shell (typically '&') must be specified in a quoted manner (otherwise '[1]+  Stopped $(basename $0) [...]' might be displayed, while the process goes in the background).
 
-See also our record-video-from-url.sh script.
-"
+So an usage example is: $(basename $0) \"https://www.youtube.com/watch?v=xxx&list=yyy&start_radio=1\".
+
+See also our record-video-from-url.sh script."
 
 
 set -e
@@ -92,7 +98,7 @@ echo "  Downloading from '${url}'..."
 # resulting "NA-*" (for N/A) will be removed next; 'channel' exists also)
 
 # --cookies-from-browser may allow to validate restrictions:
-#ownload_extra_opts="--cookies-from-browser firefox"
+#download_extra_opts="--cookies-from-browser firefox"
 download_extra_opts=""
 
 webm_path=$(${downloader_exec} -q -f 'bestaudio' ${download_extra_opts} --print after_move:filepath -o '%(artist)s-%(title)s.%(ext)s' "${url}")
